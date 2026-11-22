@@ -3,9 +3,9 @@ import { BookCheck } from "lucide-react";
 import React from "react";
 
 function ActivityCard({data}) {
-  console.log(data)
+
   return (
-    <div key={data._id} className="w-full flex bg-white p-4 rounded-xl border border-border gap-4
+    <div key={data._id} className="w-full hover: duration-300 flex bg-white p-4  rounded-tr-full  gap-4
     ">
       <span className="flex w-10 h-10 justify-center rounded-lg items-center   shrink-0 bg-emerald-600/20 text-emerald-600 "><BookCheck /></span>
       <div

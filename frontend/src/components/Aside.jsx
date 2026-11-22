@@ -36,7 +36,7 @@ function Aside({ data }) {
         );
 
         return (
-          <div key={section._id} className="w-full mb-2">
+          <div key={sectionIdx} className="w-full mb-2">
             <h1
               className={`text-xl font-semibold p-2 uppercase rounded px-2 ${
                 isSectionActive ? "bg-accent text-white" : "text-text"

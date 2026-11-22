@@ -19,12 +19,12 @@ function UserLayout() {
           link: "/user/dashboard",
         },
         {
-          id: 3,
+          id: 2,
           name: "My Workspaces",
           link: "/user/workspaces",
         },
         {
-          id: 4,
+          id: 3,
           name: "My Tasks",
           link: "/user/tasks",
         },
@@ -34,12 +34,12 @@ function UserLayout() {
       section: "COLLABORATION",
       items: [
         {
-          id: 5,
+          id: 4,
           name: "Comments",
           link: "/user/comments",
         },
         {
-          id: 6,
+          id: 5,
           name: "Notification",
           link: "/user/notifications",
         },
@@ -58,11 +58,7 @@ function UserLayout() {
           name: "My Profile",
           link: "/user/profile",
         },
-        {
-          id: 7,
-          name: "Settings",
-          link: "/user/settings",
-        },
+        
       ],
     },
   ];

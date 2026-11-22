@@ -80,7 +80,7 @@ function MemberNotification() {
           </div>
         ) : (
           notification.map((item, idx) => {
-            return <NotificationCard data={item} />;
+            return <NotificationCard  data={item} />;
           })
         )}
       </div>

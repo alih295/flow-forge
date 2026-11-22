@@ -6,7 +6,7 @@ function SecuritySetting() {
     <section className='w-full  p-2 py-4 rounded-xl '>
         <h1 className='text-xl font-semibold my-2 capitalize'>Security settings</h1>
 
-            <div className='w-full cursor-pointer group bg-white rounded-xl p-2 flex mt-4
+            <div className='w-full cursor-pointer group  rounded-xl p-2 flex mt-4
              items-center justify-between gap-2'>
                 <span className='flex shrink-0 w-10 h-10 items-center justify-center'><Lock size={18}/></span>
                 <div className='flex flex-1 flex-col'>
