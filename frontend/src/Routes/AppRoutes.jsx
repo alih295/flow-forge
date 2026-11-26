@@ -27,6 +27,7 @@ import MemberComments from "../pages/member/MemberComments";
 import MemberNotification from "../pages/member/MemberNotification";
 import MemberActivity from "../pages/member/activityLog/MemberActivity";
 import MemberProfile from "../pages/member/MemberProfile";
+import TaskView from "../pages/member/tasks/TaskView";
 
 function AppRoutes() {
   return (
@@ -83,6 +84,7 @@ function AppRoutes() {
           <Route path="dashboard" element={<Dashboard />} />
           <Route path="workspaces" element={<Workspace />} />
           <Route path="tasks" element={<MemberTask />} />
+          <Route path="tasks/view/:id" element={<TaskView />} />
           <Route path="comments" element={<MemberComments />} />
           <Route path="notifications" element={<MemberNotification />} />
           <Route path="activity" element={<MemberActivity />} />

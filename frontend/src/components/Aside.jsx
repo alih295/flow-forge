@@ -25,57 +25,59 @@ function Aside({ data }) {
   return (
     <aside
       className="min-w-[15%] overflow-x-hidden relative bg-bg font-Montserrat overflow-auto  shadow-[10px_0_15px_-3px_rgba(0,0,0,0.1)] h-full  items-center py-5
-     flex flex-col gap-2   "
+     flex flex-col gap-2 justify-between  "
     >
-      <Toaster></Toaster>
+      <div className="w-full  flex items-center flex-col ">
+        <Toaster></Toaster>
 
-      <h1 className="text-3xl text-text mb-5 font-bold ">FlowForge</h1>
-      {data.map((section, sectionIdx) => {
-        const isSectionActive = section.items.some(
-          (subItem) => subItem.link === location.pathname,
-        );
+        <h1 className="text-3xl text-text mb-5 font-bold ">FlowForge</h1>
+        {data.map((section, sectionIdx) => {
+          const isSectionActive = section.items.some(
+            (subItem) => subItem.link === location.pathname,
+          );
 
-        return (
-          <div key={sectionIdx} className="w-full mb-2">
-            <h1
-              className={`text-xl font-semibold p-2 uppercase rounded px-2 ${
-                isSectionActive ? "bg-accent text-white" : "text-text"
-              }`}
-            >
-              {section.section}
-            </h1>
+          return (
+            <div key={sectionIdx} className="w-full mb-2">
+              <h1
+                className={`text-xl font-semibold p-2 uppercase rounded px-2 ${
+                  isSectionActive ? "bg-accent text-white" : "text-text"
+                }`}
+              >
+                {section.section}
+              </h1>
 
-            <div className="w-full ml-1">
-              {section.items.map((subItem) => {
-                const isLinkActive = location.pathname === subItem.link;
+              <div className="w-full ml-1 ">
+                {section.items.map((subItem) => {
+                  const isLinkActive = location.pathname === subItem.link;
 
-                return (
-                  <div key={subItem.id} className="w-full mt-2">
-                    {/* Active Link Highlight */}
-                    <Link
-                      to={subItem.link}
-                      className={`inline-block w-full text-lg px-4  rounded-lg transition-colors ${
-                        isLinkActive
-                          ? "font-bold  text-accent "
-                          : "text-black hover:bg-gray-100"
-                      }`}
-                    >
-                      {subItem.name}
-                    </Link>
-                  </div>
-                );
-              })}
+                  return (
+                    <div key={subItem.id} className="w-full mt-2">
+                      {/* Active Link Highlight */}
+                      <Link
+                        to={subItem.link}
+                        className={`inline-block w-full text-lg px-4  rounded-lg transition-colors ${
+                          isLinkActive
+                            ? "font-bold  text-accent "
+                            : "text-black hover:bg-gray-100"
+                        }`}
+                      >
+                        {subItem.name}
+                      </Link>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
-          </div>
-        );
-      })}
+          );
+        })}
+      </div>
 
       {user.role === "admin" ? (
         ""
       ) : (
-        <button 
+        <button
           onClick={logoutHandler}
-          className="w-[90%] absolute bottom-5 left-1/2 -translate-x-1/2
+          className="w-[90%]  
            py-2 bg-red-500 text-white font-medium rounded-xl transition-colors duration-300 hover:bg-red-600 cursor-pointer"
         >
           Logout
