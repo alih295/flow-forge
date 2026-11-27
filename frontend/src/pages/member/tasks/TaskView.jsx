@@ -1,25 +1,66 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { fetchTaskById } from "../../../services/TaskServices";
+import TaskInfromation from "../../../components/member/tasks/TaskInfromation";
+import AssignedMembers from "../../../components/member/tasks/AssignedMembers";
+import TaskComents from "../../../components/member/tasks/TaskComents";
+import TaskAction from "../../../components/member/tasks/TaskAction";
+import Loader from "../../../components/Loader";
 
 function TaskView() {
   const { id } = useParams();
+  const [taskData, setTaskData] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const getTaskById = async () => {
       try {
+        setLoading(true);
         const response = await fetchTaskById(id);
         console.log(response);
+        setTaskData(response.task);
       } catch (err) {
         console.error(err.message);
+      } finally {
+        setLoading(false);
       }
     };
 
-    getTaskById()
-  }, []);
+    getTaskById();
+  }, [id]);
 
-  console.log(id);
-  return <div>TaskView</div>;
+  return (
+    <>
+      {loading ? (
+        <Loader />
+      ) : (
+        <section
+          className="w-full flex flex-col gap-10
+     p-6 min-h-screen bg-bg-soft "
+        >
+          <header className="w-full ">
+            <h1 className="text-xl font-bold text-text">
+              Implement user authentication
+            </h1>
+            <p className="text-sm text-muted my-2">
+              Lorem ipsum dolor sit amet.
+            </p>
+            <div className="flex capitalize gap-5">
+              <span className="px-2 bg-red-600/10 text-red-600 font-medium rounded-full ">
+                high priority
+              </span>{" "}
+              <span>development</span>{" "}
+            </div>
+          </header>
+
+          <TaskInfromation data={taskData} />
+          <AssignedMembers />
+          <TaskComents />
+          <TaskAction taskData={taskData}></TaskAction>
+        </section>
+      )}
+    </>
+  );
 }
 
 export default TaskView;

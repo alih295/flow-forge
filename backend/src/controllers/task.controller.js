@@ -207,7 +207,7 @@ const updateTaskStatus = async (req, res, next) => {
       senderId: req.user._id,
       recipientId: task.assignedTo,
       workspaceId: req.workspace._id,
-      type: "task_status_changed",
+      type: "task",
       title: "status changed",
       message: "update status of task",
       entityType: "task",
