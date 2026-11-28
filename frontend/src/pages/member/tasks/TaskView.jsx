@@ -11,7 +11,8 @@ function TaskView() {
   const { id } = useParams();
   const [taskData, setTaskData] = useState(null);
   const [loading, setLoading] = useState(true);
-
+  const [taskComment, setTaskComment] = useState([]);
+  const [childRender, setChildRender] = useState(0);
   useEffect(() => {
     const getTaskById = async () => {
       try {
@@ -19,6 +20,7 @@ function TaskView() {
         const response = await fetchTaskById(id);
         console.log(response);
         setTaskData(response.task);
+        setTaskComment(response.comment);
       } catch (err) {
         console.error(err.message);
       } finally {
@@ -39,23 +41,24 @@ function TaskView() {
      p-6 min-h-screen bg-bg-soft "
         >
           <header className="w-full ">
-            <h1 className="text-xl font-bold text-text">
-              Implement user authentication
-            </h1>
-            <p className="text-sm text-muted my-2">
-              Lorem ipsum dolor sit amet.
-            </p>
+            <h1 className="text-xl font-bold text-text">{taskData?.title}</h1>
+            <p className="text-sm text-muted my-2">{taskData?.description}</p>
             <div className="flex capitalize gap-5">
               <span className="px-2 bg-red-600/10 text-red-600 font-medium rounded-full ">
-                high priority
+                {taskData.priority} Priority
               </span>{" "}
-              <span>development</span>{" "}
+              <span>development</span>
             </div>
           </header>
 
           <TaskInfromation data={taskData} />
-          <AssignedMembers />
-          <TaskComents />
+          <AssignedMembers data={taskData} />
+          <TaskComents
+            comments={taskComment}
+            setChildRender={setChildRender}
+            childRender={childRender}
+            taskData={taskData}
+          />
           <TaskAction taskData={taskData}></TaskAction>
         </section>
       )}

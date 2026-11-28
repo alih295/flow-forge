@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import TaskStatusModel from "../../TaskStatusModel";
 
 function TaskAction({ taskData }) {
-  console.log(taskData);
   const [taskStatus, setTaskStatus] = useState(false);
   return (
     <div>

@@ -2,7 +2,6 @@ import api from "../Api/Api";
 
 export const createComment = async (workspaceId, taskId, data) => {
   try {
-    console.log(data)
     const response = await api.post(
       `/workspace/${workspaceId}/tasks/${taskId}/comments`,
       data,

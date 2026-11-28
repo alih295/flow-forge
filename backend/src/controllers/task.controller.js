@@ -345,6 +345,7 @@ const getTaskById = async (req, res, next) => {
       err.statusCode = 403;
       return next(err);
     }
+    
     const comment = await commentModel
       .find({
         task: task._id,
@@ -352,7 +353,11 @@ const getTaskById = async (req, res, next) => {
       })
       .populate("user", "name profile email");
     const taskActivity = await activityLogModel.find({ entityId: task._id });
-    return res.status(200).json({ success: true, task, comment, taskActivity });
+    
+  
+    return res
+      .status(200)
+      .json({ success: true, task, comment, taskActivity });
   } catch (err) {
     return next(err);
   }

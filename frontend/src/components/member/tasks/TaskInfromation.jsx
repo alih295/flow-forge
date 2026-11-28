@@ -1,8 +1,9 @@
+import { format, formatDistanceToNow } from "date-fns";
 import React from "react";
 
-function TaskInfromation({data}) {
+function TaskInfromation({ data }) {
   return (
-    <div >
+    <div>
       <h1 className="text-xl font-semibold ">Task Information</h1>
       <div className="w-full capitalize flex mt-5 items-center justify-between">
         <div
@@ -20,17 +21,23 @@ function TaskInfromation({data}) {
           </div>
           <div>
             <p className="text-muted ">Created Date</p>
-            <h4 className="text-lg font-semibold">Nov 20, 2026</h4>
+            <h4 className="text-lg font-semibold">
+              {data.createdAt
+                ? format(new Date(data.createdAt), "dd MM yyyy")
+                : ""}
+            </h4>
           </div>
         </div>
         <div className="w-[49%] h-full flex flex-col gap-4 ">
           <div>
             <p className="text-muted">workspace</p>
-            <h4 className="text-lg font-semibold">flowforge</h4>
+            <h4 className="text-lg font-semibold">{data?.workspace?.name}</h4>
           </div>
           <div>
             <p className="text-muted">Due Date</p>
-            <h4 className="text-lg font-semibold">nov 14 2027</h4>
+            <h4 className="text-lg font-semibold">
+              {formatDistanceToNow(new Date(data.dueDate), { addSuffix: true })}
+            </h4>
           </div>
         </div>
       </div>
