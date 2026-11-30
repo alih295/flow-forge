@@ -29,7 +29,7 @@ function TaskView() {
     };
 
     getTaskById();
-  }, [id]);
+  }, [id , childRender]);
 
   return (
     <>

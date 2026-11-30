@@ -17,12 +17,15 @@ function TaskComents({ comments, taskData, childRender, setChildRender }) {
       const response = await createComment(workspaceId, taskId, data);
       if (response.success) {
         toast.success("comment added successfully");
-        setChildRender(childRender + 1);
+        setChildRender((prev) => prev + 1);
+        setComment("");
       }
     } catch (err) {
       toast.error(err.message);
     }
   };
+
+  console.log(childRender);
 
   return (
     <div>
@@ -33,10 +36,10 @@ function TaskComents({ comments, taskData, childRender, setChildRender }) {
         return (
           <div key={idx} className="w-full mt-5">
             <div className="w-full flex items-center justify-between gap-4">
-              <span className="w-10 h-10 text-white flex items-center justify-center overflow-hidden bg-gray-600 rounded-xl ">
+              <span className="w-10 h-10 text-white flex items-center justify-center relative overflow-hidden bg-gray-600 rounded-xl ">
                 <User size={18} />{" "}
                 <img
-                  className="w-full h-full object-cover object-center"
+                  className="w-full absolute   h-full object-cover object-center"
                   src={item.user.profile.profilePic}
                   alt=""
                 />{" "}

@@ -150,7 +150,7 @@ const getMemberComments = async(req,res,next)=>{
   try{
     const userId = req.user._id
 
-    const comment = await commentModel.find({user:userId}).populate('wokspace' , 'name').populate('task' , 'title')
+    const comment = await commentModel.find({user:userId}).populate('workspace' , 'name').populate('task' , 'title')
     
     return res.status(200).json({success:true , comment})
 
