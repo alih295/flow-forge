@@ -28,6 +28,7 @@ import MemberNotification from "../pages/member/MemberNotification";
 import MemberActivity from "../pages/member/activityLog/MemberActivity";
 import MemberProfile from "../pages/member/MemberProfile";
 import TaskView from "../pages/member/tasks/TaskView";
+import WorkspaceDetails from "../pages/member/workspaceDetail/WorkspaceDetails";
 
 function AppRoutes() {
   return (
@@ -83,6 +84,7 @@ function AppRoutes() {
           <Route index element={<Navigate to="dashboard" replace />} />
           <Route path="dashboard" element={<Dashboard />} />
           <Route path="workspaces" element={<Workspace />} />
+          <Route path="workspace/view/:id" element={<WorkspaceDetails />} />
           <Route path="tasks" element={<MemberTask />} />
           <Route path="tasks/view/:id" element={<TaskView />} />
           <Route path="comments" element={<MemberComments />} />

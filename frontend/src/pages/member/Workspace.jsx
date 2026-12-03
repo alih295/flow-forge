@@ -2,6 +2,7 @@ import { ArrowBigLeft, ArrowUpRight, Code, Filter, Search } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import { fetchWorkspace } from "../../services/WorkspaceServices";
 import Loader from '../../components/Loader';
+import { Link } from "react-router-dom";
 
 function Workspace() {
   const [loading, setLoading] = useState(false);
@@ -49,7 +50,7 @@ function Workspace() {
       <div className="w-full flex items-center justify-between mt-10">
         {
           loading ? <div className="w-full flex items-center justify-center"><Loader/></div> : workspace.length <=0 ? <div> </div> : workspace.map((item,idx)=>{
-            return(<div key={item._id} className="w-[49%]  bg-white border border-border rounded-xl p-4  ">
+            return(<Link to={`/user/workspace/view/${item._id}`} key={item._id} className="w-[49%]  bg-white border border-border rounded-xl p-4  ">
           <div className="w-full flex items-center justify-between">
             <span className="w-10 h-10 rounded-xl flex items-center justify-center bg-purple-200 ">
               <Code size={18}/>
@@ -66,7 +67,7 @@ function Workspace() {
             </div>
           </div>
           <div className="w-full mt-5 flex items-center justify-between py-2 border-t-2 border-border"><p className="text-sm">owner: <span className="text-lg font-medium capitalize text-accent">{item?.owner?.name}</span> </p>  <ArrowUpRight  size={18}/> </div>
-        </div>)
+        </Link>)
           })
         }
       </div>
